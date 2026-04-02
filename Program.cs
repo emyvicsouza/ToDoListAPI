@@ -3,6 +3,7 @@ using Microsoft.EntityFrameworkCore;
 using Scalar.AspNetCore;
 using System;
 using ToDoList.Data;
+using ToDoList.Models.Entities;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -24,6 +25,7 @@ builder.Services.AddCors(options =>
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
 
+builder.Services.AddScoped<UsuarioService>();
 
 // Customização da resposta de validação (Data Annotations)
 builder.Services.Configure<ApiBehaviorOptions>(options =>
